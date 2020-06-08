@@ -10,11 +10,11 @@ Initialement, lors de la création d'une tâche, cette dernière n'était pas ra
 
 Nous avons donc modifié le projet pour introduire une relation ManyToOne entre les tâches et les utilisateurs. Pour réaliser cela il a fallu modifier l'entité Task pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur.
 
-Les tâches déja créés sont, elles, rattachées à un utilisateur anonyme qui existe en base de données. Des vérifications sont appliquées dans le code pour lier l'utilisateur anonyme avec les tâches qui n'ont pas d'utilisateur.
+Les tâches déjà créés sont, elles, rattachées à un utilisateur anonyme qui existe en base de données. Des vérifications sont appliquées dans le code pour lier l'utilisateur anonyme avec les tâches qui n'ont pas d'utilisateur.
 
 Enfin, a la modification d'une tâche, il n'est pas possible de changer l'utilisateur qui a initialement créé la tâche.
 
-### Ajout / edition user : choix d'un rôle admin / user
+### Ajout / édition user : choix d'un rôle admin / user
 
 Par défaut, il n'y avais pas de gestion des rôles entre les utilisateurs sur le projet.
 
@@ -26,7 +26,7 @@ Pour rappel, seulement les administrateurs peuvent avoir accès à l'administrat
 
 ### Montée de version majeure de Symfony
 
-La 3ème et dernière anomalie que nous avons corrigée est l'erreur de sécurité remontée par GitHub concernant la version de Symfony, initialement utilisée sur ce projet (3.1).
+La 3 ème et dernière anomalie que nous avons corrigée est l'erreur de sécurité remontée par GitHub concernant la version de Symfony, initialement utilisée sur ce projet (3.1).
 
 Comme le montre la capture suivante, nous étions confronté à une erreur de sécurité critique, qui exposait notre projet à des dangers.
 
@@ -46,13 +46,11 @@ Nous avons restreins l'accès à la gestion des utilisateurs seulement aux utili
 
 Nous avons aussi permis la suppression des tâches seulement par les utilisateurs qui les ont créées. Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra rediriger vers la liste des tâches avec un message d'erreur. Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du bouton supprimer sur les tâches non concernées.
 
-Enfin, nous avons mis en place le système de voters symfony pour pouvoir nous permettre de gérer et de controler plus facilement les droits d'accès des utilisateurs à certaines pages de l'application (gestion utilisateur / suppression des tâches).
-
 ### Implémentation de tests automatisés
 
 Nous avons aussi implémenté les tests automatisés (unitaires et fonctionnels) nous permettant d'assurer que l'application fonctionne correctement.
 
-Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le  rapport de couverture  du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
+Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le  rapport de couverture  du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les contrôleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
 
 Enfin, nous avons mis en place des fixtures pour générer des données "neuves" pour l'application avant de lancer les tests.
 
